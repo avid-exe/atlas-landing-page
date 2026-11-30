@@ -104,6 +104,24 @@ export default function Page() {
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [menuOpen])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    const desktop = window.matchMedia('(min-width: 721px)')
+    const closeOnOutsidePress = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMenuOpen(false)
+    }
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false)
+    }
+    document.addEventListener('pointerdown', closeOnOutsidePress)
+    desktop.addEventListener('change', closeOnDesktop)
+    closeOnDesktop()
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePress)
+      desktop.removeEventListener('change', closeOnDesktop)
+    }
+  }, [menuOpen])
+
   const closeMenu = () => setMenuOpen(false)
 
   return (
