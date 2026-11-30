@@ -46,20 +46,14 @@ export default function Page() {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const mobile = window.matchMedia('(max-width: 720px)')
     let frame = 0
-    let lastScroll = Math.max(0, window.scrollY)
     const update = () => {
       frame = 0
       const scroll = Math.max(0, window.scrollY)
       const header = headerRef.current
       if (header) {
-        header.dataset.scrolled = String(scroll > 24)
-        if (scroll < 96) {
-          header.dataset.hidden = 'false'
-          lastScroll = scroll
-        } else if (Math.abs(scroll - lastScroll) >= 10) {
-          header.dataset.hidden = String(scroll > lastScroll)
-          lastScroll = scroll
-        }
+        // Separate thresholds prevent flicker around the transition point.
+        if (scroll > 72) header.dataset.scrolled = 'true'
+        else if (scroll < 24) header.dataset.scrolled = 'false'
       }
       const timeline = milestonesRef.current
       if (!timeline) return
