@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import ApproachCycle from './approach-cycle'
 
 const chatbotUrl = 'https://unilesa-atlas.vercel.app/'
 const libraryUrl = 'https://atlas-library-henna.vercel.app/'
@@ -226,16 +227,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="section approach container">
-        <div className="reveal">
-          <h2>Built with students,<br /><em>for students.</em></h2>
-        </div>
-        <div className="principles reveal reveal-stagger">
-          <article><span>01</span><h3>Listen first</h3><p>Understand the challenges UNILESA students experience.</p></article>
-          <article><span>02</span><h3>Build thoughtfully</h3><p>Develop tools that solve meaningful problems rather than adding unnecessary features.</p></article>
-          <article><span>03</span><h3>Improve continuously</h3><p>Use student feedback to refine existing features and guide what comes next.</p></article>
-        </div>
-      </section>
+      <ApproachCycle />
 
       <section className="community-section container reveal">
         <div>
