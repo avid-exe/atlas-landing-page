@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import ApproachCycle from './approach-cycle'
+import ProductPreview from './product-preview'
 
 const chatbotUrl = 'https://unilesa-atlas.vercel.app/'
 const libraryUrl = 'https://atlas-library-henna.vercel.app/'
@@ -11,8 +12,6 @@ export default function Page() {
   const headerRef = useRef<HTMLElement>(null)
   const milestonesRef = useRef<HTMLDivElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [iframeLoaded, setIframeLoaded] = useState(false)
-  const [iframeBlocked, setIframeBlocked] = useState(false)
 
   useEffect(() => {
     document.documentElement.classList.add('reveal-enabled')
@@ -87,12 +86,6 @@ export default function Page() {
       motion.removeEventListener('change', schedule)
     }
   }, [])
-
-  useEffect(() => {
-    if (iframeLoaded) return
-    const timeout = window.setTimeout(() => setIframeBlocked(true), 10000)
-    return () => window.clearTimeout(timeout)
-  }, [iframeLoaded])
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -191,12 +184,7 @@ export default function Page() {
           <div><h2>Meet <em>Atlas AI.</em></h2></div>
           <p>Ask questions about university information and get helpful guidance through Atlas AI.</p>
         </div>
-        <div className="chat-frame reveal">
-          <div className="frame-bar"><span className="frame-dot" /><span className="frame-url">Atlas AI / Student assistant</span><span className="frame-live">Live preview</span></div>
-          {!iframeLoaded && !iframeBlocked && <div className="iframe-loading" aria-live="polite">Loading Atlas AI<span className="loading-dots">...</span></div>}
-          {iframeBlocked && !iframeLoaded && <div className="iframe-fallback" role="status"><strong>Atlas AI is ready in its own tab.</strong><span>The preview is taking longer than expected. You can open the full assistant in a new tab.</span><a className="button button-small" href={chatbotUrl} target="_blank" rel="noreferrer">Open Atlas AI</a></div>}
-          <iframe title="Live interactive preview of Atlas AI" src={chatbotUrl} onLoad={() => { setIframeLoaded(true); setIframeBlocked(false) }} />
-        </div>
+        <ProductPreview />
         <div className="ai-footer reveal"><p>The full Atlas AI experience is available in its own space.</p><a className="text-link" href={chatbotUrl} target="_blank" rel="noreferrer">Open Atlas AI</a></div>
       </section>
 
